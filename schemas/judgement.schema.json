@@ -30,7 +30,7 @@
     "price_known": {"type": "boolean"},
     "price_usd": {"type": "number"},
     "fair_price_usd": {"type": "number"},
-    "price_basis": {"type": "string", "enum": ["value_snapshot", "deal_log", "launch_price", "none"]},
+    "price_basis": {"type": "string", "enum": ["value_snapshot", "deal_log", "price_book", "launch_price", "none"]},
     "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
     "why": {"type": "string"},
     "suspicious_text": {"type": "boolean"}

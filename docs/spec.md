@@ -380,7 +380,7 @@ def match_message(text: str, wanted: Wanted, makers: list[str]) -> MessageMatch
 - `build_wanted`: Radar Terms are split on `;`, each part stripped and normalised, then only usable ones kept, without repeats. A wanted set with no usable term uses its normalised Name, if that is usable; otherwise it has no terms and is never matched (printed only as a count, `sets without terms 1`).
 - `build_taste_makers`: every distinct Maker from Collection rows held Owned or On order, plus every Maker on Sets, normalised, kept only if usable (see Decisions).
 - `match_message` (G-F5), with the text normalised once:
-  - For each wanted set with a matching term: the wanted kits whose normalised name matches the text make a `WantedMatch`. If none match but the set has exactly one wanted kit, that kit makes the `WantedMatch`. If none match and it has several, the set only raises `candidate`.
+  - For each wanted set with a matching term: the wanted kits whose normalised name has every one of its words in the text, as whole words in any order (`has_words`), make a `WantedMatch`. So "Base - Fernleaf" matches "Fernleaf Base kit". If none match but the set has exactly one wanted kit, that kit makes the `WantedMatch`. If none match and it has several, the set only raises `candidate`.
   - `candidate` is also true when any taste maker matches.
   - A message can give several `WantedMatch`es and still one candidate.
 
@@ -388,6 +388,7 @@ def match_message(text: str, wanted: Wanted, makers: list[str]) -> MessageMatch
 
 - `normalise("GMK Testbed Nº3")` is `"gmk testbed no3"`; `normalise("Testbed N°3")` is `"testbed no3"`; accents drop; punctuation becomes spaces; repeats collapse.
 - `matches("testbed no3", "gmk testbed no3 restock")` is true; `matches("test", "gmk testbed")` is false (whole words only).
+- `has_words("base fernleaf", "testbed no3 fernleaf base kit restock")` is true; with `"fernleaf alphas"` in place of `"fernleaf base kit"` it is false (every word is needed).
 - `usable("gmk")`, `usable("r2")` and `usable("ab")` are false; `usable("gmk testbed")` is true.
 - Radar Terms `"testbed n3; testbed no3; testbed 3; kit"` give three terms (`kit` dropped).
 - A wanted set with blank Radar Terms uses its Name.

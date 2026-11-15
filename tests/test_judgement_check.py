@@ -115,6 +115,15 @@ class Stage(unittest.TestCase):
         self.assertEqual(check(j(fair_price_usd=0), {}), ("pass", "No alert", ""))
         self.assertEqual(check(j(confidence="low"), {}), ("pass", "No alert", ""))
 
+    def test_price_book_is_an_allowed_basis_with_a_select_name(self):
+        from radar import config as c
+        from radar.judgement_check import SCHEMA
+        self.assertEqual(check(j(price_basis="price_book"), {}), ("pass", "Push pending", ""))
+        self.assertEqual(check(j(price_basis="price_book", confidence="low"), {}), ("pass", "No alert", ""))
+        self.assertEqual(check(j(price_basis="somewhere_else"), {})[2], "price_basis: not an allowed value")
+        self.assertEqual(c.PRICE_BASES["price_book"], "Price book")
+        self.assertEqual(set(c.PRICE_BASES), set(SCHEMA["properties"]["price_basis"]["enum"]))
+
     def test_unusable(self):
         text = j(status="unusable", unusable_reason="not_a_listing", alert=False, match_type="none")
         self.assertEqual(check(text, {}), ("pass", "Unreadable", ""))

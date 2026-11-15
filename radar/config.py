@@ -123,6 +123,7 @@ MATCH_TYPES = {
 PRICE_BASES = {
     "value_snapshot": "Value snapshot",
     "deal_log": "Deal log",
+    "price_book": "Price book",
     "launch_price": "Launch price",
     "none": "None",
 }

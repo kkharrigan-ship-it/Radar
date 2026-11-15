@@ -1,7 +1,7 @@
 import unittest
 
 from radar.match import (
-    HoldingRow, KitRow, SetRow, build_taste_makers, build_wanted, match_message,
+    HoldingRow, KitRow, SetRow, build_taste_makers, build_wanted, has_words, match_message,
     matches, normalise, usable,
 )
 
@@ -29,6 +29,13 @@ class Matches(unittest.TestCase):
     def test_whole_words_only(self):
         self.assertTrue(matches("testbed no3", "gmk testbed no3 restock"))
         self.assertFalse(matches("test", "gmk testbed"))
+
+    def test_has_words_any_order_whole_words(self):
+        self.assertTrue(has_words("base fernleaf", "testbed no3 fernleaf base kit restock"))
+        self.assertTrue(has_words("base fernleaf", "base fernleaf"))
+        self.assertFalse(has_words("base fernleaf", "testbed no3 fernleaf alphas"))
+        self.assertFalse(has_words("base fernleaf", "fernleafs bases"))
+        self.assertFalse(has_words("", "anything at all"))
 
 
 class Usable(unittest.TestCase):
@@ -87,6 +94,23 @@ class MatchMessage(unittest.TestCase):
         w = build_wanted([testbed()], [kit(11, "Light Base")])
         m = match_message("Testbed N3 back in stock", w, [])
         self.assertEqual([k.name for k in m.wanted[0].kits], ["Light Base"])
+
+    def test_kit_words_match_in_any_order(self):
+        w = build_wanted([testbed()], [kit(11, "Base - Fernleaf"), kit(12, "40s - Mossbank")])
+        m = match_message("Testbed N3 restock! Fernleaf Base kit is back, $49", w, [])
+        self.assertEqual([k.name for k in m.wanted[0].kits], ["Base - Fernleaf"])
+        self.assertFalse(m.candidate)
+
+    def test_several_kits_named_out_of_order(self):
+        w = build_wanted([testbed()], [kit(11, "Base - Fernleaf"), kit(12, "40s - Mossbank")])
+        m = match_message("Testbed No3: Fernleaf base and Mossbank 40s available now", w, [])
+        self.assertEqual([k.name for k in m.wanted[0].kits], ["40s - Mossbank", "Base - Fernleaf"])
+
+    def test_a_kit_needs_all_of_its_words(self):
+        w = build_wanted([testbed()], [kit(11, "Base - Fernleaf"), kit(12, "40s - Mossbank")])
+        m = match_message("Testbed N3 Fernleaf alphas and Mossbank numpad", w, [])
+        self.assertEqual(m.wanted, [])
+        self.assertTrue(m.candidate)
 
     def test_two_wanted_kits_neither_named_is_candidate(self):
         w = build_wanted([testbed()], [kit(11, "Light Base"), kit(12, "Spacebars Plus")])

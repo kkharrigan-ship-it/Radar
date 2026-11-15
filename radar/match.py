@@ -25,6 +25,15 @@ def matches(term: str, text: str) -> bool:
     return f" {term} " in f" {text} "
 
 
+def has_words(name: str, text: str) -> bool:
+    """Every word of a normalised name is a whole word of the normalised text, in any order.
+
+    Used for kit names, which posts write loosely: "Base - Fernleaf" is "Fernleaf Base kit".
+    """
+    words = name.split()
+    return bool(words) and set(words) <= set(text.split())
+
+
 def usable(term: str) -> bool:
     return len(term) >= 3 and term not in STOP_LIST
 
@@ -139,7 +148,7 @@ def match_message(text: str, wanted: Wanted, makers: list[str]) -> MessageMatch:
     for s in wanted.sets:
         if not any(matches(t, norm) for t in s.terms):
             continue
-        kits = [k for k in s.kits if k.norm and matches(k.norm, norm)]
+        kits = [k for k in s.kits if has_words(k.norm, norm)]
         if not kits and len(s.kits) == 1:
             kits = list(s.kits)
         if kits:
