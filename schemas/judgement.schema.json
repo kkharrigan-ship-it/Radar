@@ -22,7 +22,7 @@
     "status": {"type": "string", "enum": ["ok", "unusable"]},
     "unusable_reason": {"type": "string", "enum": ["", "empty", "not_a_listing", "unreadable", "other"]},
     "alert": {"type": "boolean"},
-    "match_type": {"type": "string", "enum": ["wanted", "group_buy", "great_deal", "none"]},
+    "match_type": {"type": "string", "enum": ["wanted", "group_buy", "great_deal", "unique_board", "none"]},
     "item": {"type": "string"},
     "set_name": {"type": "string"},
     "kit_name": {"type": "string"},

@@ -547,7 +547,7 @@ def parse(text: str) -> dict | None       # rule 1, exposed for the mapper
    - `contradiction: price unknown but price_usd set` if `price_known` is false and `price_usd` is not 0;
    - `contradiction: no price basis but fair_price_usd set` if `price_basis` is `none` and `fair_price_usd` is not 0.
 4. **Wanted list.** Reject `set not on wanted list` if `match_type` is `wanted` and (`set_name` is not a key of `wanted`, or `kit_name` is not in that set's list); or if `match_type` is `group_buy` and `set_name` is not a key. Names are compared exactly (open question 4).
-5. **Stage.** Pass with `Push pending` if `status` is `ok`, `alert` is true, `match_type` is not `none`, and, for `great_deal`, `confidence` is not `low`, `price_known` is true and `fair_price_usd` is above 0. Pass with `Unreadable` if `status` is `unusable`. Otherwise Pass with `No alert`.
+5. **Stage.** Pass with `Push pending` if `status` is `ok`, `alert` is true, `match_type` is not `none`, and, for `great_deal`, `confidence` is not `low`, `price_known` is true and `fair_price_usd` is above 0, and, for `unique_board`, `confidence` is not `low`. Pass with `Unreadable` if `status` is `unusable`. Otherwise Pass with `No alert`.
 
 Error strings are fixed words and field names only, so they are safe to print and to save as Judge Error.
 
@@ -566,6 +566,7 @@ Error strings are fixed words and field names only, so they are safe to print an
 - Each of the four contradictions fails with its own words.
 - `wanted` with set `GMK Testbed Nº3` and kit `Light Base`, `kit_name ""`: Reject. Same set, `kit_name "Light Base"`: Pass `Push pending`. `group_buy` for a set not in the map: Reject.
 - `great_deal` with `alert` true and `fair_price_usd` 0: Pass `No alert`. With `confidence` `low`: `No alert`.
+- `unique_board` with `alert` true, no price and no fair price: Pass `Push pending`. With `confidence` `low`: `No alert`.
 - `status` `unusable`, `alert` false, `match_type` `none`: Pass `Unreadable`.
 - The command line on a fixture file prints the same result as `check()`, and `-` reads stdin.
 - `schemas/judgement.schema.json` is byte-for-byte the approved copy: a test checks its `required` list is the 15 fields named in the build plan, in that order.

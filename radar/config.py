@@ -101,6 +101,7 @@ STAGE_JUDGE_FAILED = "Judge failed"
 MATCH_WANTED = "Wanted"
 MATCH_GROUP_BUY = "Group buy"
 MATCH_GREAT_DEAL = "Great deal"
+MATCH_UNIQUE_BOARD = "Unique board"
 MATCH_NONE = "None"
 MATCH_SYSTEM = "System"
 
@@ -118,6 +119,7 @@ MATCH_TYPES = {
     "wanted": MATCH_WANTED,
     "group_buy": MATCH_GROUP_BUY,
     "great_deal": MATCH_GREAT_DEAL,
+    "unique_board": MATCH_UNIQUE_BOARD,
     "none": MATCH_NONE,
 }
 PRICE_BASES = {

@@ -115,6 +115,17 @@ class Stage(unittest.TestCase):
         self.assertEqual(check(j(fair_price_usd=0), {}), ("pass", "No alert", ""))
         self.assertEqual(check(j(confidence="low"), {}), ("pass", "No alert", ""))
 
+    def test_unique_board_pushes_without_a_price_unless_confidence_is_low(self):
+        from radar import config as c
+        from radar.judgement_check import SCHEMA
+        board = dict(match_type="unique_board", set_name="", price_text="", price_known=False,
+                     price_usd=0, fair_price_usd=0, price_basis="none")
+        self.assertEqual(check(j(**board), {}), ("pass", "Push pending", ""))
+        self.assertEqual(check(j(**board, confidence="low"), {}), ("pass", "No alert", ""))
+        self.assertEqual(check(j(**board, alert=False), {}), ("pass", "No alert", ""))
+        self.assertEqual(c.MATCH_TYPES["unique_board"], "Unique board")
+        self.assertEqual(set(c.MATCH_TYPES), set(SCHEMA["properties"]["match_type"]["enum"]))
+
     def test_price_book_is_an_allowed_basis_with_a_select_name(self):
         from radar import config as c
         from radar.judgement_check import SCHEMA

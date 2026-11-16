@@ -100,9 +100,13 @@ def _off_wanted_list(d: dict, wanted: Mapping[str, Collection[str]]) -> bool:
 
 def _stage(d: dict) -> str:
     if d["status"] == "ok" and d["alert"] and d["match_type"] != "none":
-        if d["match_type"] != "great_deal" or (
-            d["confidence"] != "low" and d["price_known"] and d["fair_price_usd"] > 0
-        ):
+        if d["match_type"] == "great_deal":
+            ready = d["confidence"] != "low" and d["price_known"] and d["fair_price_usd"] > 0
+        elif d["match_type"] == "unique_board":
+            ready = d["confidence"] != "low"
+        else:
+            ready = True
+        if ready:
             return "Push pending"
     if d["status"] == "unusable":
         return "Unreadable"
