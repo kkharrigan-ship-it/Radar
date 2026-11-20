@@ -8,6 +8,7 @@ import socket
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
+from http.client import HTTPException
 from typing import Mapping, Protocol
 
 
@@ -57,6 +58,10 @@ class UrllibTransport:
                 raise Timeout() from None
             raise NoConnection() from None
         except (socket.timeout, TimeoutError):
+            raise Timeout() from None
+        except HTTPException:
+            # The reply began but was cut short (IncompleteRead) or was malformed. The request was
+            # sent, so it may have arrived: the same as a timeout, never a plain failure.
             raise Timeout() from None
         except (ConnectionError, OSError):
             raise NoConnection() from None
